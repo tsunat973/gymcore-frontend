@@ -47,3 +47,27 @@ a {
     color-scheme: dark;
   }
 }
+
+/* ▼ src/app/globals.css の一番下に追記する（既存の中身は消さない） */
+:root {
+  --blue: #1f5bd8;
+  --bg: #f5f7fb;
+  --text: #111827;
+  --sub: #4b5563;
+  --border: #d1d5db;
+  --danger: #dc2626;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input {
+  font-family: inherit;
+}

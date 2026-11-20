@@ -1,5 +1,5 @@
 "use client";
-
+import styles from "./page.module.css";
 import { useState, useEffect } from "react";
 
 type RecordItem = {
@@ -142,43 +142,50 @@ export default function RecordPage({
   };
 
   return (
-    <div>
-      <ul>
+    <div className={styles.container}>
+      <ul className={styles.list}>
         {records.map((record) => {
           return (
-            <li key={record.id}>
+            <li className={styles.card} key={record.id}>
               {editingId === record.id ? (
                 <>
                   <input
+                    className={styles.input}
                     type="date"
                     value={editDate}
                     onChange={(e) => setEditDate(e.target.value)}
                   />
                   <input
+                    className={styles.input}
                     type="number"
                     placeholder="重量(kg)"
                     value={editWeight}
                     onChange={(e) => setEditWeight(e.target.value)}
                   />
                   <input
+                    className={styles.input}
                     type="number"
                     placeholder="回数"
                     value={editReps}
                     onChange={(e) => setEditReps(e.target.value)}
                   />
                   <input
+                    className={styles.input}
                     type="number"
                     placeholder="セット数"
                     value={editSets}
                     onChange={(e) => setEditSets(e.target.value)}
                   />
                   <input
+                    className={styles.input}
                     type="text"
                     placeholder="メモ"
                     value={editMemo}
                     onChange={(e) => setEditMemo(e.target.value)}
                   />
-                  <button onClick={() => handleUpdateRecord(record.id)}>完了</button>
+                  <button className={styles.button} onClick={() => handleUpdateRecord(record.id)}>
+                    完了
+                  </button>
                 </>
               ) : (
                 <>
@@ -187,6 +194,7 @@ export default function RecordPage({
                   {record.sets}
                   セット
                   <button
+                    className={styles.subButton}
                     onClick={() => {
                       setEditingId(record.id);
                       setEditDate(record.date);
@@ -198,7 +206,7 @@ export default function RecordPage({
                   >
                     編集
                   </button>
-                  <button onClick={() => handleDeleteRecord(record.id)}>
+                  <button className={styles.dangerButton} onClick={() => handleDeleteRecord(record.id)}>
                     削除
                   </button>
                 </>
@@ -207,36 +215,43 @@ export default function RecordPage({
           );
         })}
       </ul>
-      <input
-        type="date"
-        value={date}
-        onChange={(e) => setDate(e.target.value)}
-      />
-      <input
-        type="number"
-        placeholder="重量(kg)"
-        value={weight}
-        onChange={(e) => setWeight(e.target.value)}
-      />
-      <input
-        type="number"
-        placeholder="回数"
-        value={reps}
-        onChange={(e) => setReps(e.target.value)}
-      />
-      <input
-        type="number"
-        placeholder="セット数"
-        value={sets}
-        onChange={(e) => setSets(e.target.value)}
-      />
-      <input
-        type="text"
-        placeholder="メモ"
-        value={memo}
-        onChange={(e) => setMemo(e.target.value)}
-      />
-      <button onClick={handleAddRecords}>追加</button>
+      <div className={styles.form}>
+        <input
+          className={styles.input}
+          type="date"
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+        />
+        <input
+          className={styles.input}
+          type="number"
+          placeholder="重量(kg)"
+          value={weight}
+          onChange={(e) => setWeight(e.target.value)}
+        />
+        <input
+          className={styles.input}
+          type="number"
+          placeholder="回数"
+          value={reps}
+          onChange={(e) => setReps(e.target.value)}
+        />
+        <input
+          className={styles.input}
+          type="number"
+          placeholder="セット数"
+          value={sets}
+          onChange={(e) => setSets(e.target.value)}
+        />
+        <input
+          className={styles.input}
+          type="text"
+          placeholder="メモ"
+          value={memo}
+          onChange={(e) => setMemo(e.target.value)}
+        />
+        <button className={styles.button} onClick={handleAddRecords}>追加</button>
+      </div>
     </div>
   );
 }

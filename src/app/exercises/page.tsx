@@ -1,4 +1,5 @@
 "use client";
+import styles from "./page.module.css";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
@@ -90,23 +91,25 @@ export default function ExercisesPage() {
   };
 
   return (
-    <div>
+    <div className={styles.container}>
       <h1>種目一覧</h1>
-      <ul>
+      <ul className={styles.list}>
         {exercises.map((exercise) => (
-          <li key={exercise.id}>
+          <li key={exercise.id} className={styles.card}>
             {editingId === exercise.id ? (
               <>
                 <input
+                  className={styles.input}
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
                 />
-                <button onClick={() => handleUpdate(exercise.id)}>保存</button>
+                <button className={styles.button} onClick={() => handleUpdate(exercise.id)}>保存</button>
               </>
             ) : (
               <>
                 <Link href={`/exercises/${exercise.id}`}>{exercise.name}</Link>
                 <button
+                className={styles.subButton}
                   onClick={() => {
                     setEditingId(exercise.id);
                     setEditName(exercise.name);
@@ -114,19 +117,22 @@ export default function ExercisesPage() {
                 >
                   編集
                 </button>
-                <button onClick={() => handleDelete(exercise.id)}>削除</button>
+                <button className={styles.dangerButton} onClick={() => handleDelete(exercise.id)}>削除</button>
               </>
             )}
           </li>
         ))}
       </ul>
-      <input
-        type="text"
-        placeholder="種目名"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-      <button onClick={handleAddExercise}>追加</button>
+      <div className={styles.form}>
+        <input
+          className={styles.input}
+          type="text"
+          placeholder="種目名"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <button className={styles.button} onClick={handleAddExercise}>追加</button>
+      </div>
     </div>
   );
 }
