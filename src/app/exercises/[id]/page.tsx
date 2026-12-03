@@ -36,6 +36,24 @@ export default function RecordPage({
   const [records, setRecords] = useState<RecordItem[]>([]);
   const [showlist, setShowlist] = useState(false);
 
+  //タイマー機能
+  const [seconds, setSeconds] = useState(90);
+  const [preset, setPreset] = useState(60);
+  const [running, setRunning] = useState(false);
+  const isActive = running && seconds > 0;
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+
+  useEffect(() => {
+    if (!isActive) return;
+    const id = setInterval(() => {
+      setSeconds((prev) => prev - 1);
+    }, 1000)
+    return () => clearInterval(id);
+  }, [isActive]);
+
+ 
+
   const fetchRecords = async () => {
     const token = localStorage.getItem("token");
 
@@ -270,6 +288,37 @@ export default function RecordPage({
         />
         <button className={styles.button} onClick={handleAddRecords}>追加</button>
       </div>
+      <p className={styles.timer}>
+        休憩タイマー： {String(minutes).padStart(2, "0")}:
+        {String(rest).padStart(2, "0")}
+      </p>
+      <div>
+        {[30, 60, 90, 120].map((s) => (
+          <button
+          key={s}
+          className={styles.button}
+          onClick={() => {
+            setPreset(s);
+            setSeconds(s);
+            setRunning(false);
+          }}
+          >
+            {s}秒
+          </button>
+        ))}
+      </div>
+      <button className={styles.button} onClick={() => setRunning(!running)}>
+          {isActive ? "一時停止" : "スタート"}
+      </button>
+      <button
+      className={styles.subButton}
+      onClick={() => {
+        setRunning(false);
+        setSeconds(preset);
+      }}
+      >
+        リセット
+      </button>
     </div>
   );
 }

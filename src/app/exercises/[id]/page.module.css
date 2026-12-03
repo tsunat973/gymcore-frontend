@@ -97,3 +97,11 @@
   color: var(--danger);
   font-size: 13px;
 }
+
+.timer {
+  font-size: 56px;
+  font-weight: 700;
+  text-align: center;
+  margin: 16px 0;
+  font-variant-numeric: tabular-nums;
+}
