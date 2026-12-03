@@ -12,13 +12,15 @@ type RecordItem = {
   memo: string;
 };
 
+const today = () => new Date().toLocaleDateString("sv-SE")
+
 export default function RecordPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const [exerciseId, setExerciseId] = useState<string | null>(null);
-  const [date, setDate] = useState("");
+  const [date, setDate] = useState(today());
   const [weight, setWeight] = useState("");
   const [reps, setReps] = useState("");
   const [sets, setSets] = useState("");
@@ -32,6 +34,7 @@ export default function RecordPage({
   }, [params]);
 
   const [records, setRecords] = useState<RecordItem[]>([]);
+  const [showlist, setShowlist] = useState(false);
 
   const fetchRecords = async () => {
     const token = localStorage.getItem("token");
@@ -58,6 +61,10 @@ export default function RecordPage({
 
   //  記録追加
   const handleAddRecords = async () => {
+    if (!date || !weight || !reps || !sets) {
+      alert("日付・重量・回数・セット数を入力してください");
+      return
+    }
     const token = localStorage.getItem("token");
     const response = await fetch("http://localhost:3001/api/records", {
       method: "POST",
@@ -80,7 +87,7 @@ export default function RecordPage({
       alert(data.error);
       return;
     }
-    setDate("");
+    setDate(today());
     setMemo("");
     setWeight("");
     setReps("");
@@ -143,6 +150,15 @@ export default function RecordPage({
 
   return (
     <div className={styles.container}>
+      <label>
+        <input
+        type="checkbox"
+        checked={showlist}
+        onChange={(e) => setShowlist(e.target.checked)}  
+        />
+        記録を表示
+      </label>
+      {showlist && (
       <ul className={styles.list}>
         {records.map((record) => {
           return (
@@ -193,6 +209,7 @@ export default function RecordPage({
                   {record.date}: {record.weight}kg × {record.reps}回 ×{" "}
                   {record.sets}
                   セット
+                  <span>（総負荷 {record.weight * record.reps * record.sets} kg）</span>
                   <button
                     className={styles.subButton}
                     onClick={() => {
@@ -215,6 +232,7 @@ export default function RecordPage({
           );
         })}
       </ul>
+      )}
       <div className={styles.form}>
         <input
           className={styles.input}
