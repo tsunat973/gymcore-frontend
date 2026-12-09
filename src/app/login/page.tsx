@@ -1,5 +1,5 @@
 "use client";
-
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -39,6 +39,7 @@ export default function LoginPage() {
         onChange={(e) => setPassword(e.target.value)}
       />
       <button onClick={handleLogin}>ログイン</button>
+      <p>アカウントがない方は<Link href="/register">新規登録</Link></p>
     </div>
   );
 }

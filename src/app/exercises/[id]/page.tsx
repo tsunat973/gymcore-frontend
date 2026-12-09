@@ -1,6 +1,7 @@
 "use client";
 import styles from "./page.module.css";
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 type RecordItem = {
   id: number;
@@ -19,6 +20,7 @@ export default function RecordPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const router = useRouter();
   const [exerciseId, setExerciseId] = useState<string | null>(null);
   const [date, setDate] = useState(today());
   const [weight, setWeight] = useState("");
@@ -71,11 +73,16 @@ export default function RecordPage({
     setRecords(data);
   };
 
-  useEffect(() => {
-    if (exerciseId) {
-      fetchRecords();
-    }
-  }, [exerciseId]);
+useEffect(() => {
+  const token = localStorage.getItem("token");
+  if (!token) {
+    router.push("/login");
+    return;
+  }
+  if (exerciseId) {
+    fetchRecords();
+  }
+}, [exerciseId, router]);
 
   //  記録追加
   const handleAddRecords = async () => {

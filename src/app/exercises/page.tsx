@@ -2,6 +2,7 @@
 import styles from "./page.module.css";
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 type Exercise = {
   id: number;
@@ -13,7 +14,7 @@ type Exercise = {
 export default function ExercisesPage() {
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [name, setName] = useState("");
-
+  const router = useRouter();
   const fetchExercises = async () => {
     const token = localStorage.getItem("token");
 
@@ -29,8 +30,13 @@ export default function ExercisesPage() {
   };
 
   useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      router.push("/login");
+      return;
+    }
     fetchExercises();
-  }, []);
+  }, [router]);
 
   const handleAddExercise = async () => {
     const token = localStorage.getItem("token");
@@ -66,6 +72,12 @@ export default function ExercisesPage() {
     }
     fetchExercises();
   };
+
+  //ログアウト
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    router.push("/login");
+  }
   // 編集
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editName, setEditName] = useState("");
@@ -93,6 +105,9 @@ export default function ExercisesPage() {
   return (
     <div className={styles.container}>
       <h1>種目一覧</h1>
+      <button onClick={handleLogout}>
+        ログアウト
+      </button>
       <ul className={styles.list}>
         {exercises.map((exercise) => (
           <li key={exercise.id} className={styles.card}>
